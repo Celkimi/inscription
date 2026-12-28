@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="التسجيل الرسمي في كأس الأبطال 2027 - HKing">
+  <title>كأس الأبطال 2027 | HKing</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="HKing Champions Cup">
+      <span class="brand-mark">H</span>
+      <span><b>HKING</b><small>CHAMPIONS CUP</small></span>
+    </a>
+    <button id="adminToggle" class="ghost-button" type="button">دخول المشرف</button>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> التسجيل مفتوح</div>
+      <h1>كأس الأبطال <em>2027</em></h1>
+      <p class="hero-subtitle">الموسم الثاني · المنافسة تبدأ من هنا</p>
+      <div class="hero-line"></div>
+      <div class="capacity-card">
+        <div class="capacity-copy">
+          <span class="muted">المقاعد المحجوزة</span>
+          <strong><span id="registeredCount">—</span><small> / 32</small></strong>
+        </div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <div class="capacity-foot"><span id="remainingCount">جارٍ تحميل المقاعد…</span><span>32 لاعباً فقط</span></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel register-panel">
+        <div class="section-kicker">01 / REGISTRATION</div>
+        <h2>احجز مقعدك</h2>
+        <p class="muted">أدخل اسمك ورقم واتساب المرتبط بحسابك في مجموعة البطولة.</p>
+        <form id="registerForm" autocomplete="on">
+          <label for="playerName">اسم اللاعب</label>
+          <input id="playerName" name="name" type="text" minlength="2" maxlength="24" placeholder="مثال: HKing" required>
+          <label for="playerWhatsapp">رقم واتساب</label>
+          <input id="playerWhatsapp" name="whatsapp" type="tel" inputmode="tel" maxlength="24" placeholder="مثال: 05XXXXXXXX" required>
+          <p class="privacy-note"><span>🔒</span> رقمك خاص بالمشرف ولا يظهر للزوار.</p>
+          <button id="registerButton" class="primary-button" type="submit"><span>تأكيد التسجيل</span><b>←</b></button>
+          <div id="registerMessage" class="message" role="status" aria-live="polite"></div>
+        </form>
+      </article>
+
+      <article class="panel roster-panel">
+        <div class="roster-heading">
+          <div><div class="section-kicker">02 / CONFIRMED PLAYERS</div><h2>قائمة المشاركين</h2></div>
+          <span class="count-pill"><span id="rosterCount">0</span> / 32</span>
+        </div>
+        <p class="muted">تظهر أسماء اللاعبين المسجلين فقط.</p>
+        <ol id="rosterList" class="roster-list"><li class="empty-row">جارٍ تحميل القائمة…</li></ol>
+      </article>
+    </section>
+
+    <section id="adminPanel" class="panel admin-panel" hidden>
+      <div class="admin-heading">
+        <div><div class="section-kicker">ADMIN CONTROL</div><h2>لوحة المشرف</h2></div>
+        <button id="logoutButton" class="ghost-button" type="button">تسجيل الخروج</button>
+      </div>
+      <div id="adminLoginArea">
+        <p class="muted">سجّل الدخول بحساب المشرف الذي أنشأته في Supabase.</p>
+        <form id="loginForm" class="login-form">
+          <label for="adminEmail">البريد الإلكتروني</label>
+          <input id="adminEmail" type="email" autocomplete="username" required>
+          <label for="adminPassword">كلمة المرور</label>
+          <input id="adminPassword" type="password" autocomplete="current-password" required>
+          <button class="primary-button" type="submit">دخول لوحة التحكم</button>
+          <div id="loginMessage" class="message" role="status"></div>
+        </form>
+      </div>
+      <div id="adminControls" hidden>
+        <div class="admin-actions">
+          <button id="closeRegistration" class="secondary-button" type="button">إغلاق التسجيل</button>
+          <button id="openRegistration" class="secondary-button" type="button">فتح التسجيل</button>
+          <button id="refreshAdmin" class="secondary-button" type="button">تحديث القائمة</button>
+        </div>
+        <p class="muted small">أرقام واتساب التالية تظهر لحساب المشرف المسجل دخوله فقط.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المقعد</th><th>اسم اللاعب</th><th>واتساب</th><th>التسجيل</th><th></th></tr></thead>
+            <tbody id="adminRoster"><tr><td colspan="5">لا توجد بيانات بعد.</td></tr></tbody>
+          </table>
+        </div>
+        <div id="adminMessage" class="message" role="status"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-mark">H</div>
+      <p>HKing <span>·</span> كأس الأبطال 2027</p>
+      <small>تنظيم وإشراف <b>hking_top</b></small>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "HKing Champions Cup 2027",
+  "short_name": "HKing Cup",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b14",
+  "theme_color": "#07111f",
+  "description": "التسجيل الرسمي في كأس الأبطال 2027"
+}
